@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A party game of secret targets and kill words. Start a room, share the link, and play on your own phones, on shared computers, or both.">
+<meta name="theme-color" content="#c41c2b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#35070f" media="(prefers-color-scheme: dark)">
+<title>Word Assassins</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/alfa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p id="net" role="status" hidden>Reconnecting…</p>
+<main>
+
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1>Word Assassins</h1>
+      <p>Everyone gets a secret target and a kill word. Get your target to say the word and they’re out. You then take over their assignment. Last one standing wins.</p>
+    </div>
+    <svg viewBox="0 0 520 420" role="img" aria-label="A dagger stabbed through a speech bubble with a kill word in it">
+   <defs><g id="blade"><path d="M-20 104H20V430L0 486L-20 430Z" fill="#dfe3e8"/><path d="M0 104H20V430L0 486Z" fill="#a9b1bb"/></g></defs>
+   <path d="M95 112H405q66 0 66 62v54q0 74-74 74H112q-60 0-60-60v-66q0-64 43-64Z" fill="var(--deep)"/>
+   <use href="#blade" transform="translate(430 20) rotate(41)"/>
+   <rect x="38" y="90" width="416" height="196" rx="62" fill="var(--paper)"/>
+   <text id="stab" x="246" y="238" text-anchor="middle" font-family="Alfa Slab One,Rockwell,Georgia,serif" font-size="66" fill="#1a090c"></text>
+   <path d="M281 134L342 172L322 180L272 150Z" fill="var(--type)"/>
+   <g transform="translate(430 20) rotate(41)"><path d="M-20 104H20V178H-20Z" fill="#dfe3e8"/><path d="M0 104H20V178H0Z" fill="#a9b1bb"/><rect x="-13" y="8" width="26" height="86" rx="6" fill="#1a090c"/><path d="M-13 30H13M-13 50H13M-13 70H13" stroke="#5a3339" stroke-width="5"/><circle r="17" cy="4" fill="var(--hot)"/><rect x="-46" y="88" width="92" height="19" rx="9" fill="var(--hot)"/><path d="M0 88H37a9 9 0 0 1 0 19H0Z" fill="#d9ae12"/></g>
+  </svg>
+  </div>
+  <div class="doors">
+    <form id="fnew"><h2>Start a room</h2>
+      <label>Your name <input id="newname" maxlength="24" autocomplete="given-name" autocapitalize="words" required></label>
+      <button class="go">Start a room</button></form>
+    <form id="fcode"><h2>Join a room</h2>
+      <label>Room code <input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+      <button>Join</button></form>
+  </div>
+  <p id="homemsg" class="msg" role="alert"></p>
+</section>
+
+<section id="door" hidden>
+  <h1 id="doortitle">Joining…</h1>
+  <p id="doorsub"></p>
+  <form id="fjoin" class="inline"><label>Your name <input id="joinname" maxlength="24" autocomplete="given-name" autocapitalize="words" required></label><button class="go">Join</button></form>
+  <div id="seats"></div>
+  <h2 class="gap">Is this a shared computer?</h2>
+  <p>Players without their own phone can use any shared computer in the room to open their envelope or record an elimination.</p>
+  <button id="totable">Use as a shared computer</button>
+  <p id="doormsg" class="msg" role="alert"></p>
+  <div class="row"><button class="quiet" id="doorback">Go to the start page</button></div>
+</section>
+
+<section id="lobby" hidden>
+  <div class="invite">
+    <div><h1 id="roomcode"></h1><p>Scan the code, open the link, or type the room code at <span id="site"></span>.</p>
+      <div class="row"><button id="copy">Copy invite link</button><button id="share" hidden>Share</button></div></div>
+    <div class="qr" id="qr"></div>
+  </div>
+  <h2 id="count"></h2>
+  <ul class="grid" id="roster"></ul>
+  <form id="fadd" class="inline"><label><span id="share-note"></span> <input id="addname" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Another player’s name" aria-describedby="share-note" required></label><button>Add</button></form>
+  <div class="row" id="lobbyact"></div>
+</section>
+
+<section id="play" hidden>
+  <div id="mine"></div>
+  <h2 id="left"></h2>
+  <p id="hosttip">As host, you can record an elimination for anyone. Click on the name of the player who was ELIMINATED.</p>
+  <ul class="grid" id="living"></ul>
+  <div class="log" id="logbox"><h2>Eliminations</h2><ol id="log"></ol></div>
+  <div class="row" id="playact"></div>
+</section>
+
+<section id="over" hidden>
+  <div class="win"><div id="conf" aria-hidden="true"></div><div class="in">
+    <div><h1 id="wname"></h1><p id="wsub"></p></div>
+    <svg viewBox="0 0 360 330" role="img" aria-label="A gold trophy with a dagger standing in the cup">
+   <circle cx="180" cy="150" r="148" fill="#fff" opacity=".45"/>
+   <g transform="translate(180 6)"><path d="M-12 62H12V170H-12Z" fill="#dfe3e8"/><path d="M0 62H12V170H0Z" fill="#a9b1bb"/><rect x="-8" y="4" width="16" height="50" rx="4" fill="#1a090c"/><circle r="10" cy="4" fill="#c41c2b"/><rect x="-32" y="50" width="64" height="13" rx="6" fill="#c41c2b"/></g>
+   <path d="M108 120H70q-8 74 60 84M252 120h38q8 74-60 84" fill="none" stroke="#1a090c" stroke-width="15" stroke-linecap="round"/>
+   <path d="M98 98H262q2 124-60 140v28h34v26H124v-26h34v-28Q96 222 98 98Z" fill="#c41c2b"/>
+   <path d="M205 98h57q2 124-60 140v28h34v26h-40v-54q24-40 9-140Z" fill="#8f0f1c"/>
+   <ellipse cx="180" cy="98" rx="82" ry="11" fill="#6f0914"/><path d="M168 60h24v42q-12 4-24 0Z" fill="#c9cfd6"/>
+   <path d="M150 130h60q18 0 18 18v14q0 18-18 18h-28l-22 20 4-20h-14q-18 0-18-18v-14q0-18 18-18Z" fill="#fff"/><path d="M148 148h64M148 163h42" stroke="#1a090c" stroke-width="7" stroke-linecap="round"/>
+   <rect x="100" y="290" width="160" height="32" rx="5" fill="#1a090c"/>
+  </svg></div></div>
+  <h2>Awards</h2><ul id="awards"></ul>
+  <h2>Final standings</h2><ol id="ranks"></ol>
+  <div class="row" id="overact"></div>
+</section>
+
+<p id="takeover" hidden>The host has been gone for a while. <button class="quiet" data-send="claimHost">Take over as host</button></p>
+</main>
+<p id="toast" role="alert" hidden></p>
+<dialog id="dlg" aria-labelledby="dh"><div class="box" id="box"></div></dialog>
+<noscript>Word Assassins needs JavaScript.</noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
